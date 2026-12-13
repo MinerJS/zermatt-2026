@@ -1,0 +1,285 @@
+/* ==========================================================================
+   TOKENS — Swiss-inspired design system
+   Red from Swiss signage, departure-board blue, Helvetica-style type, a
+   strict 4 px grid. Three themes: light · dark · snow-glare (max contrast).
+   ========================================================================== */
+
+:root {
+  /* Type — system fonts only (no downloads, works offline) */
+  --font: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+  --fw-reg: 400;
+  --fw-med: 500;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  /* Space (4 px grid) & shape */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px;
+  --radius-sm: 10px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --tap: 48px;               /* glove-friendly minimum target */
+  --border-w: 1px;
+
+  /* Layout */
+  --header-h: 56px;
+  --tabbar-h: 66px;
+  --maxw: 760px;
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+
+  /* Fixed brand colours */
+  --swiss-red: #EB0000;
+  --board-blue: #2D327D;
+  --board-ink: #FFFFFF;
+  --board-amber: #FFD200;
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-fast: 120ms;
+  --t: 200ms;
+}
+
+/* ───────────────────────── LIGHT ───────────────────────── */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #F2F2EF;
+  --surface: #FFFFFF;
+  --surface-2: #F6F6F3;
+  --surface-3: #ECECE8;
+  --line: #E0E0DB;
+  --line-strong: #C4C4BE;
+  --ink: #111214;
+  --ink-2: #3D4046;
+  --muted: #676B72;
+  --brand: var(--swiss-red);
+  --brand-ink: #FFFFFF;
+  --accent: #D80000;
+  --accent-soft: #FDECEC;
+  --focus: #0B57D0;
+
+  --header-bg: var(--swiss-red);
+  --header-ink: #FFFFFF;
+  --header-chip: rgba(255, 255, 255, .18);
+  --tabbar-bg: rgba(255, 255, 255, .94);
+  --sos-bg: #FFFFFF;
+  --sos-ink: #C80000;
+
+  --good: #087443;  --good-soft: #E2F3EA;
+  --warn: #9A5600;  --warn-soft: #FFF1D9;
+  --bad: #C40000;   --bad-soft: #FDE7E7;
+  --info: #2D327D;  --info-soft: #E9EAF6;
+
+  --t-red: #C40000;   --t-red-bg: #FDE7E7;
+  --t-navy: #2D327D;  --t-navy-bg: #E9EAF6;
+  --t-blue: #0B57D0;  --t-blue-bg: #E3EDFD;
+  --t-teal: #00695C;  --t-teal-bg: #DDF2EE;
+  --t-amber: #8A5000; --t-amber-bg: #FFF0D2;
+  --t-green: #087443; --t-green-bg: #E2F3EA;
+  --t-muted: #4A4E55; --t-muted-bg: #EDEDEA;
+
+  --shadow-1: 0 1px 2px rgba(17, 18, 20, .06);
+  --shadow-2: 0 1px 2px rgba(17, 18, 20, .05), 0 8px 24px rgba(17, 18, 20, .07);
+  --shadow-3: 0 12px 40px rgba(17, 18, 20, .18);
+
+  /* Clock & weather glyphs */
+  --clock-face: #FFFFFF;
+  --clock-rim: #D9D9D4;
+  --clock-ink: #111214;
+  --clock-sec: #E00000;
+  --sun: #F2A300;
+  --moon: #8E98AC;
+  --cloud-fill: #CDD3DC;
+  --rain: #2F6FDB;
+  --snow: #5E9BD6;
+
+  /* Schematic maps */
+  --map-bg: #F4F5F1;
+  --map-block: #FFFFFF;
+  --map-road: #D9DAD3;
+  --map-water: #8EC5EA;
+}
+
+/* ───────────────────────── DARK (Swiss night) ───────────────────────── */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0C0D0F;
+  --surface: #16171A;
+  --surface-2: #1C1E22;
+  --surface-3: #24262B;
+  --line: #2A2D33;
+  --line-strong: #3B3F47;
+  --ink: #F3F3F1;
+  --ink-2: #CFD1D5;
+  --muted: #9A9EA6;
+  --brand: #FF3B3B;
+  --brand-ink: #FFFFFF;
+  --accent: #FF4D4D;
+  --accent-soft: #3A1517;
+  --focus: #8AB4F8;
+
+  --header-bg: #141519;
+  --header-ink: #FFFFFF;
+  --header-chip: rgba(255, 255, 255, .1);
+  --tabbar-bg: rgba(20, 21, 25, .94);
+  --sos-bg: #E00000;
+  --sos-ink: #FFFFFF;
+
+  --good: #4CD38A;  --good-soft: #10291D;
+  --warn: #FFB84D;  --warn-soft: #2E2210;
+  --bad: #FF6B6B;   --bad-soft: #3A1517;
+  --info: #9FA6FF;  --info-soft: #1D1F3A;
+
+  --t-red: #FF8A8A;   --t-red-bg: #3A1517;
+  --t-navy: #B5BAFF;  --t-navy-bg: #22254A;
+  --t-blue: #8AB4F8;  --t-blue-bg: #152A4A;
+  --t-teal: #5FD4C2;  --t-teal-bg: #0F2D29;
+  --t-amber: #FFC266; --t-amber-bg: #33240E;
+  --t-green: #5FD99A; --t-green-bg: #10291D;
+  --t-muted: #C3C6CC; --t-muted-bg: #26282D;
+
+  --shadow-1: none;
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, .03);
+  --shadow-3: 0 16px 48px rgba(0, 0, 0, .6);
+
+  --clock-face: #1C1E22;
+  --clock-rim: #33363D;
+  --clock-ink: #F3F3F1;
+  --clock-sec: #FF3B3B;
+  --sun: #FFC233;
+  --moon: #C9D1E3;
+  --cloud-fill: #5C6573;
+  --rain: #6AA2FF;
+  --snow: #A9CFF5;
+
+  --map-bg: #15171B;
+  --map-block: #1F2227;
+  --map-road: #2C3037;
+  --map-water: #2B5878;
+}
+
+/* ───────────────────────── SNOW GLARE (max contrast, outdoors in sun) ───────────────────────── */
+[data-theme="glare"] {
+  color-scheme: light;
+  --bg: #FFFFFF;
+  --surface: #FFFFFF;
+  --surface-2: #FFFFFF;
+  --surface-3: #F0F0F0;
+  --line: #000000;
+  --line-strong: #000000;
+  --ink: #000000;
+  --ink-2: #000000;
+  --muted: #1F1F1F;
+  --brand: #B00000;
+  --brand-ink: #FFFFFF;
+  --accent: #B00000;
+  --accent-soft: #FFE5E5;
+  --focus: #0000EE;
+  --border-w: 2px;
+
+  --header-bg: #000000;
+  --header-ink: #FFFFFF;
+  --header-chip: rgba(255, 255, 255, .2);
+  --tabbar-bg: #FFFFFF;
+  --sos-bg: #FFFFFF;
+  --sos-ink: #B00000;
+
+  --good: #005A2B;  --good-soft: #FFFFFF;
+  --warn: #6B3A00;  --warn-soft: #FFFFFF;
+  --bad: #A00000;   --bad-soft: #FFFFFF;
+  --info: #000080;  --info-soft: #FFFFFF;
+
+  --t-red: #FFFFFF;   --t-red-bg: #A00000;
+  --t-navy: #FFFFFF;  --t-navy-bg: #1A1F6B;
+  --t-blue: #FFFFFF;  --t-blue-bg: #0040A0;
+  --t-teal: #FFFFFF;  --t-teal-bg: #004D44;
+  --t-amber: #000000; --t-amber-bg: #FFC400;
+  --t-green: #FFFFFF; --t-green-bg: #005A2B;
+  --t-muted: #000000; --t-muted-bg: #E6E6E6;
+
+  --shadow-1: none;
+  --shadow-2: none;
+  --shadow-3: 0 0 0 3px #000;
+
+  --clock-face: #FFFFFF;
+  --clock-rim: #000000;
+  --clock-ink: #000000;
+  --clock-sec: #C00000;
+  --sun: #C07A00;
+  --moon: #333333;
+  --cloud-fill: #9A9A9A;
+  --rain: #0040A0;
+  --snow: #0050C0;
+
+  --map-bg: #FFFFFF;
+  --map-block: #FFFFFF;
+  --map-road: #8A8A8A;
+  --map-water: #3F8FD0;
+}
+
+/* ───────────────────────── Text size preference ───────────────────────── */
+html[data-text="md"] { font-size: 16px; }
+html[data-text="lg"] { font-size: 18px; }
+html[data-text="xl"] { font-size: 20px; }
+
+/* ───────────────────────── Accent fills (borders, pins, chips) ─────────────────────────
+   Mid-tone colours that carry white text in every theme. */
+:root,
+[data-theme="light"] {
+  --c-red: #D50000;
+  --c-navy: #2D327D;
+  --c-blue: #0B57D0;
+  --c-teal: #00796B;
+  --c-amber: #B86E00;
+  --c-green: #0A7D47;
+  --c-muted: #6E737B;
+  --c-ink: #111214;
+  --hero-bg: linear-gradient(155deg, #2D327D 0%, #1C2061 100%);
+  --board-bg: #2D327D;
+  --toast-bg: #111214;
+  --toast-ink: #FFFFFF;
+  --toast-warn-bg: #8A4B00;
+  --toast-warn-ink: #FFFFFF;
+}
+[data-theme="dark"] {
+  --c-red: #E5484D;
+  --c-navy: #5B63D9;
+  --c-blue: #3E7BE6;
+  --c-teal: #12A18D;
+  --c-amber: #C88400;
+  --c-green: #1F9D5C;
+  --c-muted: #6B7079;
+  --c-ink: #3B3F47;
+  --hero-bg: linear-gradient(155deg, #262B6E 0%, #15183F 100%);
+  --board-bg: #1F2363;
+  --toast-bg: #F3F3F1;
+  --toast-ink: #111214;
+  --toast-warn-bg: #FFB84D;
+  --toast-warn-ink: #1A1200;
+}
+[data-theme="glare"] {
+  --c-red: #B00000;
+  --c-navy: #1A1F6B;
+  --c-blue: #0040A0;
+  --c-teal: #004D44;
+  --c-amber: #8A5000;
+  --c-green: #005A2B;
+  --c-muted: #333333;
+  --c-ink: #000000;
+  --hero-bg: #000000;
+  --board-bg: #000000;
+  --toast-bg: #000000;
+  --toast-ink: #FFFFFF;
+  --toast-warn-bg: #6B3A00;
+  --toast-warn-ink: #FFFFFF;
+}

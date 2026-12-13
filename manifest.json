@@ -1,0 +1,26 @@
+{
+  "name": "Zermatt 2026 · Alpine Companion",
+  "short_name": "Zermatt 26",
+  "description": "Offline-first travel companion for Geneva & Zermatt, 16–19 December 2026: live Now & Next, tickets, mountain weather, SBB departures and an emergency card.",
+  "id": "./",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F2F2EF",
+  "theme_color": "#EB0000",
+  "lang": "en-GB",
+  "dir": "ltr",
+  "categories": ["travel", "navigation", "weather"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Now & Next", "short_name": "Now", "url": "./#/now", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Wallet & booking codes", "short_name": "Wallet", "url": "./#/wallet", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Live trains", "short_name": "Trains", "url": "./#/more/transport", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Emergency card", "short_name": "SOS", "url": "./#/more/emergency", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
