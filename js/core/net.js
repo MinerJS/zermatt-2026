@@ -13,6 +13,13 @@ const FORCE_OFFLINE = new URLSearchParams(location.search).has('offline');
 
 export const isOnline = () => !FORCE_OFFLINE && navigator.onLine !== false;
 
+/**
+ * Plain-words reason fresh data is missing: no signal at all, or the live
+ * service itself failing (e.g. an API returning 504 while the phone is online).
+ * @param {string} service  name shown to the traveller, e.g. 'SBB'
+ */
+export const whyStale = (service) => (isOnline() ? `${service} isn’t responding` : 'Offline');
+
 export async function fetchJSON(url, { timeout = 12000 } = {}) {
   if (!isOnline()) throw new Error('offline');
   const ctrl = new AbortController();

@@ -4,7 +4,7 @@
 import { html, raw, cx } from '../core/html.js';
 import { icon, weatherIcon, wmoText } from '../core/icons.js';
 import { toast } from '../core/ui.js';
-import { isOnline } from '../core/net.js';
+import { isOnline, whyStale } from '../core/net.js';
 import { TRIP } from '../data/trip.js';
 import { WEATHER_SITES } from '../data/guides.js';
 import { WEBCAM_LINKS, STATUS_LINKS } from '../data/links.js';
@@ -17,6 +17,10 @@ import { pageHead, sectionHead, emptyState } from './shared.js';
 
 let selectedDate = null;
 let loading = false;
+let failed = false; // last load came back with no data at all (API down): stops an endless "Loading…"
+// When the forecast was last fetched. mount() runs again on every redraw, so without
+// this a failed load (offline, API down) would redraw → reload → redraw forever.
+let lastTry = 0;
 
 const TRIP_DATES = TRIP.days.map((d) => d.dateIso);
 const dateLabel = (iso, today) => (iso === today ? 'Today' : fmtDay(zoned(iso, '12:00', CH)));
@@ -126,7 +130,7 @@ export default {
       actions: html`<button type="button" class="icon-btn" data-action="wx-refresh" aria-label="Refresh weather">${icon('refresh')}</button>`,
     });
     if (!rec?.data) {
-      return html`<div class="view-peaks">${head}<div class="card card-pad">${emptyState(isOnline() ? 'Loading the mountain forecast…' : 'You’re offline and no forecast has been saved yet. Open this tab once with a connection and it will work offline afterwards.', 'cloud')}</div>${links()}</div>`;
+      return html`<div class="view-peaks">${head}<div class="card card-pad">${emptyState(!isOnline() ? 'You’re offline and no forecast has been saved yet. Open this tab once with a connection and it will work offline afterwards.' : failed ? 'Open-Meteo isn’t responding right now. Tap ↻ above to try again in a minute. The webcams below still work.' : 'Loading the mountain forecast…', 'cloud')}</div>${links()}</div>`;
     }
     const data = rec.data;
     const choices = dateChoices(today, data.sites.zermatt);
@@ -172,24 +176,32 @@ export default {
 
   mount(root, ctx) {
     const rec = peekWeather();
-    if (!rec || Date.now() - rec.savedAt > 30 * 60 * 1000) {
-      loading = true;
-      loadWeather().then((res) => {
-        loading = false;
-        if (res.data && !res.fromCache) ctx.rerender();
-        else if (res.error && !res.data) toast('Couldn’t reach Open-Meteo — showing saved data', { tone: 'warn' });
-      });
-    }
+    const stale = !rec || Date.now() - rec.savedAt > 30 * 60 * 1000;
+    if (!stale || Date.now() - lastTry < 60 * 1000) return; // at most one automatic try a minute
+    lastTry = Date.now();
+    let alive = true;
+    loading = true;
+    loadWeather().then((res) => {
+      loading = false;
+      failed = !res.data;
+      if (!alive) return;
+      if (res.error && isOnline()) toast(`Open-Meteo isn’t responding — ${res.data ? 'showing the saved forecast' : 'try again in a minute'}`, { tone: 'warn' });
+      // Redraw for new data, or to swap "Loading…" for the failure message.
+      if ((res.fresh && !res.fromCache) || failed) ctx.rerender();
+    });
+    return () => { alive = false; };
   },
 
   actions: {
     'wx-date'(el, ev, ctx) { selectedDate = el.dataset.date; ctx.rerender(); },
     async 'wx-refresh'(el, ev, ctx) {
       el.classList.add('is-spinning');
+      lastTry = Date.now();
       const res = await loadWeather({ force: true });
       el.classList.remove('is-spinning');
+      failed = !res.data;
       if (res.fresh) toast('Forecast updated');
-      else toast('Offline — showing the last saved forecast', { tone: 'warn' });
+      else toast(`${whyStale('Open-Meteo')} — ${res.data ? 'showing the last saved forecast' : 'no forecast saved yet'}`, { tone: 'warn' });
       ctx.rerender();
     },
   },

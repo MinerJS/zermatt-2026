@@ -8,7 +8,7 @@
  *              (same-origin localStorage / IndexedDB), so nothing is lost.
  */
 
-export const APP_VERSION = '2.0.0';
+export const APP_VERSION = '2.0.1';
 const NS = 'zermatt26';
 const STATE_KEY = `${NS}:state:v1`;
 const CACHE_PREFIX = `${NS}:cache:`;

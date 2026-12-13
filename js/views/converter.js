@@ -11,6 +11,7 @@ import { PRICE_PRESETS, TIPPING } from '../data/guides.js';
 import { PASS_PRICING, EXPENSE_CATEGORY_META } from '../data/extras.js';
 import { fmtAgo } from '../core/time.js';
 import { loadRates, rateInfo, SYMBOLS } from '../services/fx.js';
+import { isOnline, whyStale } from '../core/net.js';
 import { pageHead, sectionHead, addExpense, alertBox } from './shared.js';
 
 let amount = '';
@@ -38,8 +39,8 @@ function rateLine(home) {
   const src = {
     custom: 'Your manual rate',
     live: `${info.source}${info.date ? ` · ${info.date}` : ''} · fetched ${fmtAgo(info.savedAt)}`,
-    trip: 'Offline — trip planning rate',
-    builtin: 'Offline — built-in reference rate',
+    trip: `${isOnline() ? 'Live rate not loaded' : 'Offline'} — trip planning rate`,
+    builtin: `${isOnline() ? 'Live rate not loaded' : 'Offline'} — built-in reference rate`,
   }[info.kind];
   return html`<p class="${cx('rate-line', info.kind !== 'live' && info.kind !== 'custom' && 'is-fallback')}">
     <strong class="num">1 CHF = ${r.toFixed(4)} ${home}</strong> <span class="num">· 1 ${home} = ${(1 / r).toFixed(4)} CHF</span><br><span class="muted small">${src}</span></p>
@@ -209,7 +210,9 @@ export default {
     const onInput = () => { amount = input.value; out.textContent = resultText(home); };
     input.addEventListener('input', onInput);
     loadRates().then((res) => {
-      if (!res.data || res.fromCache) return;
+      // Only redraw for a new rate. A failed load returns the saved copy, and
+      // redrawing for that would re-run mount() → loadRates() → … forever.
+      if (!res.fresh || res.fromCache) return;
       if (document.activeElement === input) {
         const slot = root.querySelector('[data-rate]');
         if (slot) slot.innerHTML = String(rateLine(home));
@@ -239,7 +242,7 @@ export default {
       el.classList.add('is-spinning');
       const res = await loadRates({ force: true });
       el.classList.remove('is-spinning');
-      toast(res.fresh ? 'Exchange rate updated' : 'Offline — using the saved rate', { tone: res.fresh ? 'ok' : 'warn' });
+      toast(res.fresh ? 'Exchange rate updated' : `${whyStale('The rate service')} — using the saved rate`, { tone: res.fresh ? 'ok' : 'warn' });
       ctx.rerender();
     },
   },

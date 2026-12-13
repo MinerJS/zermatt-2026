@@ -5,7 +5,7 @@
 import { html, cx } from '../core/html.js';
 import { icon } from '../core/icons.js';
 import { toast } from '../core/ui.js';
-import { isOnline } from '../core/net.js';
+import { isOnline, whyStale } from '../core/net.js';
 import { EVENTS } from '../data/timeline.js';
 import { SWISS_BUS_LINE_GUIDES } from '../data/extras.js';
 import { STATIONS, TRANSPORT_LINKS, sbbUrl } from '../data/links.js';
@@ -34,6 +34,20 @@ function defaultStation(ctx) {
   return 'zermatt';
 }
 
+/** Text for a board with no rows: still loading, no signal, SBB failing, or genuinely empty. */
+function emptyBoardText(rec, loadingNow) {
+  if (loadingNow) return 'Loading departures…';
+  if (!isOnline()) return 'Offline — no saved board for this stop yet.';
+  if (rec?.error) return 'SBB’s live board isn’t responding right now. Tap Refresh in a minute, or use the SBB Mobile app.';
+  return 'No departures returned.';
+}
+
+/** "Updated 2 min ago · " or "Saved 3 h ago · "; nothing when no copy was ever saved. */
+function boardAge(rec) {
+  if (!rec?.savedAt) return '';
+  return `${rec.fresh === false || !isOnline() ? 'Saved' : 'Updated'} ${fmtAgo(rec.savedAt)} · `;
+}
+
 function boardHTML(key, rec, loadingNow) {
   const st = STATIONS[key];
   const rows = rec?.data || [];
@@ -49,8 +63,8 @@ function boardHTML(key, rec, loadingNow) {
         <span class="board-line"><span class="line-badge">${r.category} ${r.line}</span></span>
         <span class="board-dest">${r.to}${r.occupancy ? html`<small>${occupancyLabel(r.occupancy)}</small>` : ''}</span>
         <span class="${cx('board-plat num', r.newPlatform && 'is-changed')}">${r.newPlatform || r.platform}</span>
-      </div>`)}` : html`<div class="board-empty">${loadingNow ? 'Loading departures…' : isOnline() ? 'No departures returned.' : 'Offline — no saved board for this stop yet.'}</div>`}
-    <div class="board-foot">${rec ? html`${rec.fresh === false || !isOnline() ? 'Saved' : 'Updated'} ${fmtAgo(rec.savedAt)} · ` : ''}Data: transport.opendata.ch (SBB)</div>
+      </div>`)}` : html`<div class="board-empty">${emptyBoardText(rec, loadingNow)}</div>`}
+    <div class="board-foot">${boardAge(rec)}Data: transport.opendata.ch (SBB)</div>
   </div>`;
 }
 
@@ -68,7 +82,7 @@ function bookedRow(b) {
     <p class="muted small">${e.detail}</p>
     <div class="booked-live" data-booked="${e.id}">${r ? html`<span class="${cx('live-dot', r.delay > 0 && 'is-late')}"></span>
       <span>Pl. <strong>${r.newPlatform || r.platform}</strong> · ${r.delay != null ? (r.delay > 0 ? html`<strong class="text-red">+${r.delay} min</strong>` : 'on time') : 'timetable'}${r.occupancy ? ` · ${occupancyLabel(r.occupancy)}` : ''}</span>`
-    : st ? html`<span class="muted small">${st.error ? 'Offline — no live data' : 'Not on the board yet'}</span>` : ''}</div>
+    : st ? html`<span class="muted small">${st.error ? `${whyStale('SBB')} — no live status right now` : 'Not on the board yet'}</span>` : ''}</div>
     <div class="btn-row wrap">
       <button type="button" class="btn btn-ghost btn-sm" data-action="track" data-ev="${e.id}">${icon('refresh', { size: 16 })}<span>Check status</span></button>
       <a class="btn btn-ghost btn-sm" href="${sbbUrl(b.from, b.to, e.start[0], e.start[1])}" target="_blank" rel="noopener noreferrer">${icon('train', { size: 16 })}<span>SBB timetable</span></a>
@@ -160,7 +174,7 @@ export default {
     station(el, ev, ctx) { station = el.dataset.key; ctx.rerender(); },
     async 'board-refresh'(el, ev, ctx) {
       const rec = await loadBoard(station, { force: true });
-      if (!rec.fresh) toast('Offline — showing the last saved board', { tone: 'warn' });
+      if (!rec.fresh) toast(`${whyStale('SBB')} — ${rec.data ? 'showing the last saved board' : isOnline() ? 'try again in a minute' : 'no saved board for this stop yet'}`, { tone: 'warn' });
       const slot = document.querySelector('[data-board]');
       if (slot) slot.innerHTML = String(boardHTML(station, rec, false));
     },

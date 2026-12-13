@@ -18,6 +18,7 @@ import {
 } from '../core/time.js';
 import { peekWeather, loadWeather, conditionsAt, dayVisibility, visibilityLabel, fmtTemp } from '../services/weather.js';
 import { trackTrain, loadBoard, occupancyLabel } from '../services/sbb.js';
+import { whyStale } from '../core/net.js';
 import { clockSVG, startClocks } from './clock.js';
 import { intlTel } from '../data/links.js';
 import { alertBox, tag, tickButton, directionsButtons, pinById, EVENT_ICON, sectionHead, travellerFirstNames, togglePick } from './shared.js';
@@ -204,7 +205,7 @@ function liveTrainHTML(res, ev) {
   const r = res.row;
   if (!r) {
     return res.error && !res.data
-      ? html`<span class="muted small">${icon('wifi', { size: 14 })} Offline — using the times in your plan.</span>`
+      ? html`<span class="muted small">${icon('wifi', { size: 14 })} ${whyStale('SBB')} — using the times in your plan.</span>`
       : html`<span class="muted small">Train not on the board yet — check again closer to departure.</span>`;
   }
   const plat = r.newPlatform || r.platform;
@@ -224,7 +225,7 @@ function liveTrainHTML(res, ev) {
 
 function miniBoardHTML(res) {
   const rows = (res.data || []).slice(0, 4);
-  if (!rows.length) return html`<span class="muted small">${res.error ? 'Offline — any train from Genève-Aéroport reaches Genève (Cornavin) in 7 min.' : 'No departures listed.'}</span>`;
+  if (!rows.length) return html`<span class="muted small">${res.error ? `${whyStale('SBB')} — any train from Genève-Aéroport reaches Genève (Cornavin) in 7 min.` : 'No departures listed.'}</span>`;
   return html`<div class="mini-board">${rows.map((r) => html`<div class="mb-row">
       <span class="num">${fmtTime(new Date(r.ts), CH)}</span><span>${r.category} ${r.line}</span><span class="mb-to">${r.to}</span>
       <span class="plat-badge plat-sm">${r.newPlatform || r.platform || '–'}</span>${r.delay > 0 ? html`<span class="tag tag-red">+${r.delay}</span>` : ''}
