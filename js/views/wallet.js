@@ -18,7 +18,7 @@ import { pageHead, sectionHead, tag, tickButton, allBookings, dayById } from './
 const TAXI = {
   'home-zermatt': {
     name: 'Haus Olympia', line1: 'Luchernstrasse 6', line2: '3920 Zermatt',
-    landmark: 'Just south of the Kirchbrücke bridge (Steinmatten)',
+    landmark: 'House #6 is behind #4 · Just south of Kirchbrücke (Steinmatten) · CERVINO voucher: CHF 30–35',
     phrase: 'Bitte bringen Sie uns zu dieser Adresse.', phraseEn: 'Please take us to this address.',
     query: 'Luchernstrasse 6, 3920 Zermatt, Switzerland',
   },

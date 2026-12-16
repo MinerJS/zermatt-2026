@@ -55,20 +55,21 @@ function comparePasses(pc, gvaMode, n) {
   const extra = Math.max(0, Math.round(pc.extraRides || 0));
   const gF = pc.gornergrat ? price('gornergrat').fullPP * n : 0;
   const sF = pc.sunnegga ? price('sunnegga').fullPP * n : 0;
+  const fF = pc.furi ? price('furi').fullPP * n : 0;
   const glF = pc.glacier ? price('glacier').fullPP * n : 0;
   const mF = pc.museum ? price('museum').fullPP * n : 0;
   const zF = gvaMode === 'paid' ? P.zone10.fullPP * n : 0;
   const eF = extra * P.zone10.fullPP * n;
-  const payg = gF + sF + glF + mF + zF + eF;
+  const payg = gF + sF + fF + glF + mF + zF + eF;
 
   const hfCard = P.halfFareCard.pricePP * n;
-  const gH = gF * 0.5; const sH = sF * 0.5; const glH = glF * 0.5;
+  const gH = gF * 0.5; const sH = sF * 0.5; const fH = fF * 0.5; const glH = glF * 0.5;
   const zH = gvaMode === 'paid' ? P.zone10.halfPP * n : 0;
   const eH = extra * P.zone10.halfPP * n;
-  const hf = hfCard + gH + sH + glH + mF + zH + eH;
+  const hf = hfCard + gH + sH + fH + glH + mF + zH + eH;
 
   const stpCard = P.travelPass4Day.pricePP * n;
-  const stp = stpCard + gH + sH + glH;
+  const stp = stpCard + gH + sH + fH + glH;
   const booked = P.bookedRailCHF;
 
   const lines = [
@@ -76,8 +77,9 @@ function comparePasses(pc, gvaMode, n) {
     ['SBB intercity rail (Genève ↔ Zermatt)', booked, booked, 0],
     ['Geneva Zone 10 & extra bus/tram rides', zF + eF, zH + eH, 0],
     ['Zermatt local e-Bus (Red & Green)', 0, 0, 0],
-    ...(pc.gornergrat ? [['Gornergrat cogwheel return', gF, gH, gH]] : []),
     ...(pc.sunnegga ? [['Sunnegga underground funicular', sF, sH, sH]] : []),
+    ...(pc.furi ? [['Furi gondola (Matterhorn Express)', fF, fH, fH]] : []),
+    ...(pc.gornergrat ? [['Gornergrat cogwheel return', gF, gH, gH]] : []),
     ...(pc.glacier ? [['Matterhorn Glacier Paradise (3,883 m)', glF, glH, glH]] : []),
     ...(pc.museum ? [['Matterhorn Museum (Zermatlantis)', mF, mF, 0]] : []),
   ];
@@ -86,7 +88,7 @@ function comparePasses(pc, gvaMode, n) {
   return {
     lines, payg, hf, stp, paygB, hfB, stpB: booked + stp, stpScratch: stp,
     best: hfB < paygB ? 'half-fare' : 'payg', saving: Math.abs(paygB - hfB),
-    hfDiscount: (gF - gH) + (sF - sH) + (glF - glH) + (zF - zH) + (eF - eH), hfCard,
+    hfDiscount: (gF - gH) + (sF - sH) + (fF - fH) + (glF - glH) + (zF - zH) + (eF - eH), hfCard,
   };
 }
 

@@ -12,7 +12,7 @@
  *  ⚠️ After changing any file, bump VERSION. Phones then download the new set in the
  *     background and show an "Update" button.
  */
-const VERSION = 'z26-v2.0.1';
+const VERSION = 'z26-v2.1.0';
 const SHELL = `${VERSION}-shell`;
 
 const ASSETS = [

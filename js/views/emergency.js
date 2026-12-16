@@ -106,7 +106,7 @@ export default {
         <div class="stack">
           <div class="card card-pad contact"><div class="grow"><strong>Auteuil Manotel (Geneva)</strong><p class="muted small">33, rue de Lausanne, 1201 Geneva · 24h reception</p></div>
             <a class="btn btn-primary btn-sm" href="${intlTel('+41225442222')}">${icon('phone', { size: 16 })}<span class="num">+41 22 544 22 22</span></a></div>
-          <div class="card card-pad contact"><div class="grow"><strong>Home in Zermatt (Haus Olympia)</strong><p class="muted small">Luchernstrasse 6, 3920 Zermatt · hosts Sabi & Esther — message via the Airbnb app</p></div>
+          <div class="card card-pad contact"><div class="grow"><strong>Home in Zermatt (Haus Olympia · 3rd Fl, Apt 15)</strong><p class="muted small">Luchernstrasse 6 (behind #4), 3920 Zermatt · Hosts Sabi & Esther (co-host Reka) — message via Airbnb</p></div>
             <a class="btn btn-ghost btn-sm" href="https://www.airbnb.com/trips" target="_blank" rel="noopener noreferrer">${icon('external', { size: 16 })}<span>Airbnb</span></a></div>
           <div class="card card-pad contact"><div class="grow"><strong>Purple Parking Gatwick</strong><p class="muted small">Car park ref LLVHDX</p></div>
             <a class="btn btn-ghost btn-sm" href="${intlTel('01293842901')}">${icon('phone', { size: 16 })}<span class="num">01293 842901</span></a></div>

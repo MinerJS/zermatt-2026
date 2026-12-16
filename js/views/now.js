@@ -321,7 +321,7 @@ function stayCard(ctx) {
   const st = ctx.nowCtx.stay || (ctx.nowCtx.phase === 'trip' ? STAYS.find((x) => toDate(x.start) > ctx.t && toDate(x.start) - ctx.t < 10 * 3600e3) : null);
   if (!st) return '';
   const b = TRIP.bookings.find((x) => x.id === st.bookingId);
-  const quick = st.bookingId === 'home-zermatt' ? ['zermatt_lockbox', 'zermatt_wifi'] : ['geneva_card'];
+  const quick = st.bookingId === 'home-zermatt' ? ['zermatt_lockbox', 'zermatt_door', 'zermatt_wifi'] : ['geneva_card'];
   return html`<section class="section">
     ${sectionHead(ctx.nowCtx.stay ? 'Your stay' : 'Tonight', { iconName: 'bed' })}
     <div class="card card-pad stay-card">

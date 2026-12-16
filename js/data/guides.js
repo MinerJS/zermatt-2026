@@ -117,15 +117,22 @@ export const PHOTO_SPOTS = [
     tip: 'Only use marked winter paths and never walk on ski pistes.', pin: 'pin-gornergrat-base', sun: 'morning',
   },
   {
-    id: 'ph-sunnegga', area: 'zermatt', name: 'Sunnegga terrace', elevation: 2288,
-    best: 'Late morning to early afternoon · ~11:00–14:30', light: 'The sunniest balcony in Zermatt, with the classic straight-on Matterhorn view.',
-    howTo: '4.5-min underground funicular from Sunnegga Talstation (12–15 min riverside walk or Green e-Bus).',
-    tip: 'Pair with lunch at Findeln — book ahead in pre-Christmas week.', pin: 'pin-sunnegga-base', sun: 'midday',
+    id: 'ph-sunnegga', area: 'zermatt', name: 'Sunnegga terrace & Findeln trail', elevation: 2288,
+    best: 'Late morning to early afternoon · ~10:00–13:30', light: 'The sunniest balcony in Zermatt, with the classic straight-on Matterhorn view.',
+    howTo: '4.5-min underground funicular (CHF 17 single up / CHF 26 return), then walk down via Findeln & Winkelmatten.',
+    tip: 'Best-value high Matterhorn viewpoint — walk downhill all the way back to Haus Olympia!', pin: 'pin-sunnegga-base', sun: 'midday',
   },
   {
-    id: 'ph-findeln', area: 'zermatt', name: 'Findeln & Chez Vrony terrace',
-    best: 'Midday lunch · ~11:30–15:30', light: 'Sun-soaked hamlet with the Matterhorn rising straight ahead of the terrace.',
-    howTo: 'Sunnegga funicular + ~25 min winter trail.', tip: 'Reserve terrace seats ahead.', pin: 'pin-dine-chez-vrony', sun: 'midday',
+    id: 'ph-blatten', area: 'zermatt', name: 'Blatten & Zum See snow hamlets',
+    best: 'Midday or soft cloudy afternoon', light: 'Centuries-old blackened-larch Valais chalets and snowy pine woods.',
+    howTo: 'Free 1.5–2h loop straight from Haus Olympia / Winkelmatten (or downhill from Furi CHF 12 gondola).',
+    tip: 'Magical even when high peaks are in cloud.', pin: 'pin-blatten-zumsee', sun: 'day',
+  },
+  {
+    id: 'ph-zmutt', area: 'zermatt', name: 'Zmutt hamlet & Matterhorn North Face', elevation: 1936,
+    best: 'Early afternoon · ~13:30–15:30', light: 'Dramatic North Face angle above a 500-year-old car-free wooden hamlet.',
+    howTo: 'Free 2–2.5h round-trip hike on Winter Trail #10 from Zermatt.',
+    tip: 'Look for frozen waterfalls & icicles along the Zmuttbach torrent.', pin: 'pin-zmutt', sun: 'day',
   },
   {
     id: 'ph-mgp', area: 'zermatt', name: 'Matterhorn Glacier Paradise deck', elevation: 3883,
@@ -149,9 +156,19 @@ export const PHOTO_SPOTS = [
     howTo: '7 min walk east from Auteuil Manotel.', tip: 'Buvette des Bains does lakeside fondue for a warm-up.', pin: 'pin-bains-paquis', sun: 'day',
   },
   {
-    id: 'ph-cathedral', area: 'geneva', name: 'St. Pierre Cathedral towers',
-    best: 'Wed 16 Dec · before 17:00', light: '360° winter views over the lake and Old Town rooftops.',
-    howTo: '15–18 min walk or ~10 min tram (free with the Geneva Transport Card).', tip: 'Towers close at 17:00.', pin: 'pin-geneva-oldtown', sun: 'day',
+    id: 'ph-cathedral', area: 'geneva', name: 'St. Pierre Cathedral North Tower',
+    best: 'Wed 16 Dec · before 16:30 (last entry)', light: '360° golden-hour views over Lake Geneva, Old Town rooftops & surrounding mountains.',
+    howTo: 'Walk from Molard water-taxi landing or ~10 min free tram (CHF 7 tower entry).', tip: 'Towers close at 17:00 — last entry is 16:30.', pin: 'pin-geneva-oldtown', sun: 'day',
+  },
+  {
+    id: 'ph-noel', area: 'geneva', name: 'Noël au Quai Christmas Market at dusk',
+    best: 'Wed 16 Dec · 17:30–21:00', light: 'Festive lakeside chalets, fairy lights and reflections on Lake Geneva.',
+    howTo: '6–8 min walk southeast from Auteuil Manotel along Quai du Mont-Blanc.', tip: 'Open Wed 12:00–21:00 only (opens 12:00 Thu after your train).', pin: 'pin-noel-au-quai', sun: 'sunset',
+  },
+  {
+    id: 'ph-perle', area: 'geneva', name: 'Parc Mon Repos & Perle du Lac (Mont-Blanc view)',
+    best: 'Thu 17 Dec · ~08:45–10:00', light: 'Crisp winter morning light across Lake Geneva toward snow-capped Mont-Blanc.',
+    howTo: '10 min flat walk north from Auteuil Manotel after Sawerdō croissants.', tip: 'Quiet local park — back to hotel by 10:30 for checkout.', pin: 'pin-parc-mon-repos', sun: 'morning',
   },
 ];
 
@@ -161,8 +178,8 @@ export const FOODS = [
   {
     id: 'f-fondue', name: 'Cheese fondue', emoji: '🫕',
     what: 'Bubbling cheese with white wine, eaten with bread cubes on long forks.',
-    tip: 'Lose your bread in the pot and tradition says you buy the next round. White wine or black tea are the classic pairings.',
-    where: ['pin-dine-dupont', 'pin-dine-whymper', 'pin-dine-stadel', 'pin-dine-cheese-factory', 'pin-dine-saviese'],
+    tip: 'Best-value spots: Buvette des Bains (~CHF 27) & Café du Soleil (~CHF 25.90) in Geneva; Whymper-Stube, Schäferstube & Du Pont (serves fondue for 1!) in Zermatt.',
+    where: ['pin-bains-paquis', 'pin-dine-cafe-du-soleil', 'pin-dine-saviese', 'pin-dine-antiquaires', 'pin-dine-whymper', 'pin-dine-dupont', 'pin-dine-schaeferstube', 'pin-dine-stadel'],
   },
   {
     id: 'f-raclette', name: 'Raclette du Valais', emoji: '🧀',
@@ -214,15 +231,39 @@ export const FOODS = [
   },
   {
     id: 'f-hotchoc', name: 'Swiss hot chocolate', emoji: '☕',
-    what: 'Thick, rich and very welcome at −10 °C.',
-    tip: 'Petit Royal near the station is famous for it — ideal before the 12:33 train.',
-    where: ['pin-dine-petit-royal'],
+    what: 'Thick, rich and very welcome in December.',
+    tip: 'Try La Bonbonnière, Guillaume Bichet or Du Rhône in Geneva, and Petit Royal or Bäckerei Biner in Zermatt.',
+    where: ['pin-dine-bonbonniere', 'pin-dine-bichet', 'pin-dine-du-rhone', 'pin-dine-petit-royal', 'pin-dine-biner'],
   },
   {
     id: 'f-gluehwein', name: 'Glühwein / vin chaud', emoji: '🍵',
     what: 'Hot spiced wine — a winter-evening staple.',
-    tip: 'Order “ein Glühwein, bitte” (EIN GLUE-vine, BIT-teh).',
-    where: [],
+    tip: 'Grab a mug at Noël au Quai in Geneva on Wednesday evening (“un vin chaud, s’il vous plaît”) or in Zermatt (“ein Glühwein, bitte”).',
+    where: ['pin-noel-au-quai'],
+  },
+  {
+    id: 'f-marmite', name: 'Escalade chocolate marmite & Amandes Princesses', emoji: '🍫',
+    what: 'Geneva’s iconic mid-December chocolate cauldrons (filled with marzipan vegetables) and cocoa-dusted caramelized almonds.',
+    tip: 'You arrive just days after Geneva’s Escalade festival — Auer (Rue de Rive), Du Rhône & Canonica (Pavés de Genève) are legendary stops.',
+    where: ['pin-dine-auer', 'pin-dine-du-rhone', 'pin-dine-canonica', 'pin-dine-arn'],
+  },
+  {
+    id: 'f-patisserie', name: 'Geneva patisserie & sourdough croissants', emoji: '🥐',
+    what: 'World-class Swiss-French croissants, caramel-chocolate éclairs, hazelnut cakes and tarts.',
+    tip: 'Hit Sawerdō for Thursday morning sourdough croissants, and Guillaume Bichet or Arn on your Wednesday Old Town walk.',
+    where: ['pin-dine-sawerdo', 'pin-dine-bichet', 'pin-dine-arn', 'pin-dine-fuchs', 'pin-dine-biner'],
+  },
+  {
+    id: 'f-malakoff', name: 'Malakoffs (fried cheese pucks)', emoji: '🧀',
+    what: 'Crispy golden deep-fried cheese pastries native to the Lake Geneva region.',
+    tip: 'Cheaper and lighter than a full pot of fondue — CHF 7.50 each at Café du Soleil.',
+    where: ['pin-dine-cafe-du-soleil'],
+  },
+  {
+    id: 'f-ma-cousine', name: 'Spit-roasted half chicken (Chez Ma Cousine)', emoji: '🍗',
+    what: 'Geneva’s beloved budget classic: 1/2 Swiss roast chicken with Provençal potatoes & salad (~CHF 19.90).',
+    tip: 'Right on Place du Bourg-de-Four in the Old Town — ideal early dinner after St. Pierre Cathedral.',
+    where: ['pin-dine-chez-ma-cousine'],
   },
 ];
 
@@ -281,14 +322,17 @@ export const TIPPING = [
  */
 export const PRICE_PRESETS = [
   { id: 'coffee', emoji: '☕', label: 'Coffee', chf: 5.5, src: 'typical' },
-  { id: 'bakery', emoji: '🥐', label: 'Bakery for 2', chf: 14, src: 'trip' },
-  { id: 'lunch', emoji: '🍽️', label: 'Lunch main', chf: 30, src: 'typical' },
-  { id: 'fondue', emoji: '🧀', label: 'Fondue dinner for 2', chf: 85, src: 'trip' },
-  { id: 'gornergrat', emoji: '🚞', label: 'Gornergrat return pp', chf: 102, src: 'trip' },
-  { id: 'sunnegga', emoji: '🚡', label: 'Sunnegga return pp', chf: 35, src: 'trip' },
-  { id: 'glacier', emoji: '🚠', label: 'Glacier Paradise pp', chf: 114, src: 'trip' },
+  { id: 'bakery', emoji: '🥐', label: 'Bakery for 2', chf: 16, src: 'trip' },
+  { id: 'ma-cousine', emoji: '🍗', label: 'Chez Ma Cousine pp', chf: 20, src: 'trip' },
+  { id: 'bains-fondue', emoji: '🫕', label: 'Bains des Pâquis fondue pp', chf: 27, src: 'trip' },
+  { id: 'pizza', emoji: '🍕', label: 'Zermatt pizza / pasta pp', chf: 24, src: 'typical' },
+  { id: 'fondue', emoji: '🧀', label: 'Zermatt fondue for 2', chf: 78, src: 'trip' },
+  { id: 'sunnegga-single', emoji: '🚡', label: 'Sunnegga single up pp', chf: 17, src: 'trip' },
+  { id: 'sunnegga', emoji: '🚡', label: 'Sunnegga return pp', chf: 26, src: 'trip' },
+  { id: 'furi-single', emoji: '🚠', label: 'Furi single up pp', chf: 12, src: 'trip' },
+  { id: 'furi-ret', emoji: '🚠', label: 'Furi return pp', chf: 18, src: 'trip' },
   { id: 'locker', emoji: '🧳', label: 'Station locker (L)', chf: 9, src: 'trip' },
-  { id: 'taxi', emoji: '🚕', label: 'e-Taxi to Haus Olympia', chf: 25, src: 'trip' },
+  { id: 'tourist-tax', emoji: '🏔️', label: 'Zermatt tourist tax (2×2)', chf: 16, src: 'trip' },
   { id: 'gva', emoji: '🚆', label: 'GVA → Cornavin ticket', chf: 3, src: 'trip' },
 ];
 

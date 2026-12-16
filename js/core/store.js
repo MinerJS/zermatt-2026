@@ -8,7 +8,7 @@
  *              (same-origin localStorage / IndexedDB), so nothing is lost.
  */
 
-export const APP_VERSION = '2.0.1';
+export const APP_VERSION = '2.1.0';
 const NS = 'zermatt26';
 const STATE_KEY = `${NS}:state:v1`;
 const CACHE_PREFIX = `${NS}:cache:`;
@@ -41,7 +41,10 @@ export function defaultState() {
     gvaStep: 0,
     gvaExit: '13:35',
     lockerSize: 'none',
-    quick: {}, // quick-access codes (lockbox, Wi-Fi, …)
+    quick: {
+      zermatt_lockbox: '2015',
+      zermatt_door: '19573 ok',
+    }, // quick-access codes (lockbox, night door, Wi-Fi, …)
     bookingNotes: {},
     customBookings: [], // same shape as trip.bookings
     favorites: [], // map pin ids
@@ -52,7 +55,7 @@ export function defaultState() {
     notes: '', // free scratchpad
     expenses: [], // [{ id, at, dayId, title, amount, currency, category, paidBy }]
     fxCustomRate: null, // manual CHF → home-currency rate
-    passCalc: { gornergrat: true, sunnegga: false, glacier: false, museum: true, zone10Paid: false, extraRides: 0 },
+    passCalc: { gornergrat: false, sunnegga: true, furi: false, glacier: false, museum: true, zone10Paid: false, extraRides: 0 },
     emergency: { insurance: '', medical: '' },
     legacyImported: false,
   };
